@@ -53,7 +53,7 @@ function scoreCombo(frame: string, cause: string, twist: string): number {
     cause.toLowerCase().replace(/[^a-z ]/g, "").split(/\s+/).map(stem),
   );
   const twistWords = twist.toLowerCase().replace(/[^a-z ]/g, "").split(/\s+/);
-  for (const w of twistWords) if (w.length > 4 && causeWords.has(stem(w))) score += 6;
+  for (const w of twistWords) if (w.length > 3 && causeWords.has(stem(w))) score += 6;
   // Frame states the excuse directly instead of hedging.
   if (/^I missed the deadline because/.test(frame)) score += 4;
   // Keep it tight: penalise combinations drifting toward the word cap.
